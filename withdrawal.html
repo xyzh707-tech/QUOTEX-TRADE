@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUOTEX TRADE | Withdrawal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #010a12; color: white; min-height: 100vh; padding: 20px; overflow-y: auto; }
+        .container { max-width: 400px; margin: 0 auto; background: #061626; border-radius: 15px; padding: 20px; border: 1px solid #1a3047; }
+        h2 { color: #00d094; text-align: center; margin-bottom: 20px; }
+        .tab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .tab-btn { background: #0b1e31; border: 1px solid #1a3047; color: white; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .active-tab { border-color: #00d094; color: #00d094; }
+        .hidden { display: none; }
+        input { width: 100%; padding: 14px; background: #0b1e31; border: 1px solid #1a3047; color: white; border-radius: 10px; margin-bottom: 15px; outline: none; }
+        .save-btn { width: 100%; padding: 15px; background: #00d094; color: #010a12; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 5px; }
+        .withdraw-section { border-top: 1px solid #1a3047; margin-top: 20px; padding-top: 20px; }
+        .balance-info { background: #0b1e31; padding: 15px; border-radius: 10px; text-align: center; margin-bottom: 15px; border-left: 4px solid #00d094; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>WITHDRAWAL</h2>
+
+    <div class="tab-grid">
+        <button class="tab-btn active-tab" id="upi-tab" onclick="showTab('upi')">UPI</button>
+        <button class="tab-btn" id="bank-tab" onclick="showTab('bank')">Bank Card</button>
+    </div>
+
+    <div id="upi-form">
+        <h4 style="margin-bottom:10px; color:#8491a5;">ADD UPI ID</h4>
+        <input type="text" id="upi-name" placeholder="Full Name">
+        <input type="text" id="upi-id" placeholder="Enter UPI ID">
+        <input type="text" id="upi-reid" placeholder="Re-enter UPI ID">
+        <button class="save-btn" onclick="saveDetails('upi')">SAVE UPI DETAILS</button>
+    </div>
+
+    <div id="bank-form" class="hidden">
+        <h4 style="margin-bottom:10px; color:#8491a5;">ADD BANK CARD</h4>
+        <input type="text" id="bank-name-user" placeholder="Full Name">
+        <input type="text" id="bank-no" placeholder="Bank Account Number">
+        <input type="text" id="bank-name" placeholder="Bank Name">
+        <input type="text" id="bank-ifsc" placeholder="IFSC Code">
+        <button class="save-btn" onclick="saveDetails('bank')">SAVE BANK DETAILS</button>
+    </div>
+
+    <div id="withdraw-now" class="withdraw-section hidden">
+        <div class="balance-info">
+            <p style="font-size:12px; color:#8491a5;">Current Wallet Balance</p>
+            <h3>₹ 151.00</h3>
+        </div>
+        <p id="method-label" style="font-size:13px; color:#00d094; margin-bottom:10px;"></p>
+        <input type="number" id="withdraw-amt" placeholder="Enter Amount (Min 600)">
+        <button class="save-btn" onclick="handleWithdraw()">CONFIRM WITHDRAWAL</button>
+    </div>
+
+    <p style="text-align: center; margin-top: 30px; font-size: 12px; color: #4a5d71;">QUOTEX TRADE 2026</p>
+</div>
+
+<script>
+    var balance = 151.00;
+
+    function showTab(type) {
+        document.getElementById('upi-tab').classList.toggle('active-tab', type === 'upi');
+        document.getElementById('bank-tab').classList.toggle('active-tab', type === 'bank');
+        document.getElementById('upi-form').classList.toggle('hidden', type !== 'upi');
+        document.getElementById('bank-form').classList.toggle('hidden', type !== 'bank');
+        document.getElementById('withdraw-now').classList.add('hidden');
+    }
+
+    function saveDetails(type) {
+        var label = document.getElementById('method-label');
+        if(type === 'upi') {
+            var id = document.getElementById('upi-id').value;
+            var reid = document.getElementById('upi-reid').value;
+            if(!id || id !== reid) {
+                alert("Error: UPI ID does not match!");
+                return;
+            }
+            label.innerText = "Withdraw to UPI ID: " + id;
+        } else {
+            var acc = document.getElementById('bank-no').value;
+            if(!acc) {
+                alert("Error: Please enter bank details!");
+                return;
+            }
+            label.innerText = "Withdraw to Bank Card: " + acc;
+        }
+        
+        alert("Success: Details saved! Now enter amount.");
+        document.getElementById('withdraw-now').classList.remove('hidden');
+    }
+
+    function handleWithdraw() {
+        var amt = document.getElementById('withdraw-amt').value;
+        if(amt < 600) {
+            alert("Insufficient Balance! Minimum withdrawal is 600.");
+        } else if(amt > 1000000) {
+            alert("Limit exceeded! Maximum withdrawal is 1,000,000.");
+        } else if(amt > balance) {
+            alert("Insufficient Balance!");
+        } else {
+            alert("Request Submitted Successfully!");
+        }
+    }
+</script>
+
+</body>
+</html>

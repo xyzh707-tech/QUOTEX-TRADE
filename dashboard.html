@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background: #010a12; color: white; }
+        .header { background: #061626; padding: 20px; display: flex; justify-content: space-between; border-bottom: 2px solid #00d094; position: sticky; top: 0; }
+        .bal { font-size: 22px; font-weight: bold; color: #00d094; }
+        .container { padding: 20px; text-align: center; }
+        .trade-card { background: #061626; border: 1px solid #1a3047; border-radius: 12px; overflow: hidden; margin-top: 10px; cursor: pointer; }
+        .trade-card img { width: 100%; display: block; }
+        .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+        .nav-btn { background: #0b1e31; padding: 15px; border-radius: 10px; border: 1px solid #1a3047; font-weight: bold; }
+        #loading { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 100; flex-direction: column; justify-content: center; align-items: center; }
+        .spinner { width: 40px; height: 40px; border: 4px solid #1a3047; border-top-color: #00d094; border-radius: 50%; animation: s 1s infinite; }
+        @keyframes s { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div id="loading"><div class="spinner"></div><p style="margin-top:10px">Connecting...</p></div>
+    <div class="header">
+        <div><p style="font-size:12px; color:#8491a5">TOTAL BALANCE</p><p class="bal">₹ 151.00</p></div>
+        <div style="color:#00d094; font-weight:bold">LIVE</div>
+    </div>
+    <div class="container">
+        <div class="trade-card" onclick="load()">
+            <div style="padding:10px; color:#00d094; font-weight:bold">QUOTEX TRADER</div>
+            <img src="image.jpg1">
+            <div style="padding:10px; font-size:12px; color:#8491a5">Tap to start trading</div>
+        </div>
+        <div class="btn-row"><div class="nav-btn">RECHARGE</div><div class="nav-btn">WITHDRAWAL</div></div>
+        <div class="footer" style="margin-top:30px; color:#4a5d71">© 2026 QUOTEX TRADE</div>
+    </div>
+    <script>
+        function load() {
+            document.getElementById('loading').style.display = 'flex';
+            setTimeout(() => {
+                document.getElementById('loading').style.display = 'none';
+                alert("Platform Required Recharge First!");
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

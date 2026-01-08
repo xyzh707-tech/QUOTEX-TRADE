@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUOTEX TRADE | Auth</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background: #010a12; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .box { background: #061626; padding: 30px; border-radius: 15px; width: 350px; border: 1px solid #1a3047; text-align: center; }
+        .hidden { display: none; }
+        h2 { color: #00d094; margin-bottom: 20px; }
+        input { width: 100%; padding: 12px; margin: 10px 0; background: #0b1e31; border: 1px solid #1a3047; color: white; border-radius: 8px; outline: none; }
+        .btn { width: 100%; padding: 15px; background: #00d094; color: #010a12; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .link { color: #00d094; font-size: 13px; cursor: pointer; margin-top: 15px; display: block; }
+    </style>
+</head>
+<body>
+
+    <div id="reg-box" class="box">
+        <h2>QUOTEX REGISTER</h2>
+        <input type="text" id="reg-user" placeholder="Enter Username">
+        <input type="password" id="reg-pass" placeholder="Enter Password">
+        <input type="password" id="reg-repass" placeholder="Confirm Password">
+        <button class="btn" onclick="handleRegister()">REGISTER</button>
+        <span class="link" onclick="toggleAuth()">Already have an account? Login</span>
+    </div>
+
+    <div id="login-box" class="box hidden">
+        <h2>QUOTEX LOGIN</h2>
+        <input type="text" id="log-user" placeholder="Username">
+        <input type="password" id="log-pass" placeholder="Password">
+        <button class="btn" onclick="handleLogin()">LOGIN</button>
+        <span class="link" onclick="toggleAuth()">New user? Create Account</span>
+    </div>
+
+    <script>
+        function toggleAuth() {
+            document.getElementById('reg-box').classList.toggle('hidden');
+            document.getElementById('login-box').classList.toggle('hidden');
+        }
+
+        function handleRegister() {
+            const u = document.getElementById('reg-user').value;
+            const p = document.getElementById('reg-pass').value;
+            const r = document.getElementById('reg-repass').value;
+
+            if(u === "" || p === "") return alert("Fill all fields");
+            if(p !== r) return alert("Passwords do not match");
+
+            localStorage.setItem('myUser', u);
+            localStorage.setItem('myPass', p);
+            alert("Registration Success! Now Login.");
+            toggleAuth();
+        }
+
+        function handleLogin() {
+            const u = document.getElementById('log-user').value;
+            const p = document.getElementById('log-pass').value;
+            const sU = localStorage.getItem('myUser');
+            const sP = localStorage.getItem('myPass');
+
+            if(u === sU && p === sP && sU !== null) {
+                alert("Login Success! Redirecting...");
+                window.location.href = "dashboard.html";
+            } else {
+                alert("Invalid username or password!");
+            }
+        }
+    </script>
+</body>
+</html>
